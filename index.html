@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ACA">
+<title>ACA - Andrew's Cooking App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="cover" class="screen cover">
+  <div class="geo" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+  <p class="fullname">Andrew's Cooking App</p>
+  <img class="logo" src="images/logo.png" alt="ACA">
+  <button id="cookMeal" class="go">COOK A MEAL</button>
+  <button id="openManual" class="btn ghost cover-ghost">MANUAL TIMERS</button>
+  <label class="speech-tog"><input type="checkbox" id="speechCover" checked> Spoken prompts</label>
+</main>
+
+<main id="build" class="screen hidden">
+  <header class="top"><button id="buildBack" class="nav">‹ Back</button><span>Build your plate</span><span></span></header>
+  <div id="cats" class="cats"></div>
+  <div id="foods" class="foods"></div>
+  <section id="steakOpts" class="card-box hidden">
+    <h3>Steak · 2 cm</h3>
+    <div id="doneness" class="pills"></div>
+    <p class="hint" id="sideHint"></p>
+    <label class="tog"><input type="checkbox" id="steakRestOn" checked> Rest <input type="number" id="steakRest" min="0" max="30" step="1" value="3" inputmode="numeric"> min</label>
+    <button id="addSteak" class="btn">Add steak</button>
+  </section>
+  <section id="customBox" class="card-box hidden">
+    <h3>Add other</h3>
+    <input id="customName" type="text" placeholder="Name" maxlength="40" autocomplete="off">
+    <div class="time-edit"><label>Minutes <input id="customMin" type="number" inputmode="numeric" min="0" max="300" value="10"></label>
+    <label>Seconds <input id="customSec" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div>
+    <button id="addCustom" class="btn">Add to plate</button>
+  </section>
+  <h2>Your plate</h2>
+  <div id="plate" class="plate"><p class="hint empty">Tap a food to add it.</p></div>
+  <div class="eatrow">
+    <label class="tog"><input type="checkbox" id="eatAtOn"> Eat at</label>
+    <input type="time" id="eatAt" value="19:00">
+  </div>
+  <button id="toPreview" class="go" disabled>PREVIEW</button>
+</main>
+
+<main id="preview" class="screen hidden">
+  <header class="top"><button id="prevBack" class="nav">‹ Back</button><span>Your plan</span><span></span></header>
+  <p class="label">DINNER IN <span id="prevTotal"></span></p>
+  <p class="hint" id="prevWhen"></p>
+  <ol id="plan" class="plan"></ol>
+  <button id="startMeal" class="go">START</button>
+</main>
+
+<main id="run" class="screen hidden">
+  <header class="top"><span id="runTitle">Cooking</span><label class="speech-tog tight"><input type="checkbox" id="speechRun" checked> Speak</label></header>
+  <p class="label">DINNER IN</p>
+  <div id="dinnerLcd" class="lcd">0:00</div>
+  <div id="runList" class="run-list"></div>
+  <p id="runNext" class="hint"></p>
+  <div class="row">
+    <button id="pause" class="btn">Pause</button>
+    <button id="hold5" class="btn">Hold 5 min</button>
+  </div>
+  <button id="cancelRun" class="btn ghost">Cancel</button>
+  <div id="headsUp" class="headsup hidden"></div>
+  <div id="prompt" class="prompt hidden" role="dialog" aria-modal="true">
+    <p id="promptKind" class="label"></p>
+    <h1 id="promptText">PUT THE PEAS ON</h1>
+    <p id="promptWait" class="hint">Tick until you have done it, then press Done.</p>
+    <button id="promptDone" class="go">DONE</button>
+  </div>
+</main>
+
+<main id="complete" class="screen hidden center">
+  <div class="geo" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+  <h1>Dinner is ready</h1>
+  <p class="hint">Everything should be hot and on time.</p>
+  <button id="again" class="go">Cook again</button>
+  <button id="home" class="btn ghost">Home</button>
+</main>
+
+<main id="manual" class="screen hidden">
+  <header class="top"><button id="manBack" class="nav">‹ Back</button><span>Manual timers</span><span></span></header>
+  <div id="manTimers" class="man-timers"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
