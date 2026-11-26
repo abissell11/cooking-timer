@@ -65,40 +65,88 @@ const FOODS = [
     defaultDoneness: 'well', rest: 180, restOn: true, mid: 'flip',
     putOn: 'Put the steak on', midLabel: 'Flip the steak', offLabel: 'Steak off — rest', readyLabel: 'Steak ready',
     donePhrase: 'the steak' },
-  { id: 'chicken', name: 'Chicken', cat: 'meat', cook: 20 * 60, mid: 'turn',
+  { id: 'chicken', name: 'Chicken', cat: 'meat', mid: 'turn', defaultOption: 'breast',
+    options: [
+      { id: 'breast', label: 'Breast (oven)', cook: 20 * 60 },
+      { id: 'thighs', label: 'Thighs (oven)', cook: 40 * 60 },
+      { id: 'drumsticks', label: 'Drumsticks (oven)', cook: 40 * 60 }
+    ],
     putOn: 'Put the chicken on', midLabel: 'Turn the chicken', offLabel: 'Chicken off',
     donePhrase: 'the chicken' },
-  { id: 'sausages', name: 'Sausages', cat: 'meat', cook: 20 * 60, mid: 'turn',
+  { id: 'sausages', name: 'Sausages', cat: 'meat', mid: 'turn', defaultOption: 'thick',
+    options: [
+      { id: 'thin', label: 'Thin', cook: 15 * 60 },
+      { id: 'thick', label: 'Thick', cook: 20 * 60 }
+    ],
     putOn: 'Put the sausages on', midLabel: 'Turn the sausages', offLabel: 'Sausages off',
     donePhrase: 'the sausages' },
-  { id: 'porkchops', name: 'Pork chops', cat: 'meat', cook: 12 * 60, mid: 'flip', rest: 180, restOn: true,
+  { id: 'porkchops', name: 'Pork chops', cat: 'meat', cook: 14 * 60, mid: 'flip', rest: 180, restOn: true,
     putOn: 'Put the pork chops on', midLabel: 'Flip the pork chops', offLabel: 'Pork chops off — rest', readyLabel: 'Pork chops ready',
     donePhrase: 'the pork chops' },
   { id: 'burgers', name: 'Burgers', cat: 'meat', cook: 10 * 60, mid: 'flip',
     putOn: 'Put the burgers on', midLabel: 'Flip the burgers', offLabel: 'Burgers off',
     donePhrase: 'the burgers' },
-  { id: 'potatoes_boiled', name: 'Potatoes (boiled)', cat: 'potatoes', cook: 20 * 60,
+  { id: 'potatoes_boiled', name: 'Potatoes (boiled)', cat: 'potatoes', defaultOption: 'medium',
+    options: [
+      { id: 'small', label: 'Small chunks', cook: 12 * 60 },
+      { id: 'medium', label: 'Medium chunks', cook: 15 * 60 },
+      { id: 'large', label: 'Large chunks', cook: 20 * 60 }
+    ],
     putOn: 'Put the potatoes on', offLabel: 'Potatoes off', donePhrase: 'the potatoes' },
-  { id: 'potatoes_mash', name: 'Potatoes (mash)', cat: 'potatoes', cook: 20 * 60,
+  { id: 'potatoes_mash', name: 'Potatoes (mash)', cat: 'potatoes', defaultOption: 'medium',
+    options: [
+      { id: 'small', label: 'Small chunks', cook: 12 * 60 },
+      { id: 'medium', label: 'Medium chunks', cook: 15 * 60 },
+      { id: 'large', label: 'Large chunks', cook: 20 * 60 }
+    ],
     putOn: 'Put the potatoes on', offLabel: 'Potatoes off', donePhrase: 'the potatoes' },
-  { id: 'potatoes_new', name: 'New potatoes', cat: 'potatoes', cook: 18 * 60,
+  { id: 'potatoes_new', name: 'New potatoes', cat: 'potatoes', cook: 15 * 60,
     putOn: 'Put the new potatoes on', offLabel: 'New potatoes off', donePhrase: 'the new potatoes' },
-  { id: 'potatoes_roast', name: 'Roast potatoes', cat: 'potatoes', cook: 50 * 60, mid: 'turn',
+  { id: 'potatoes_roast', name: 'Roast potatoes', cat: 'potatoes', mid: 'turn', defaultOption: 'old',
+    options: [
+      { id: 'old', label: 'Old potatoes', cook: 50 * 60 },
+      { id: 'new', label: 'New potatoes', cook: 35 * 60 }
+    ],
     putOn: 'Put the roast potatoes in', midLabel: 'Turn the roast potatoes', offLabel: 'Roast potatoes out',
     donePhrase: 'the roast potatoes' },
-  { id: 'cauliflower', name: 'Cauliflower', cat: 'veg', cook: 6 * 60,
+  { id: 'cauliflower', name: 'Cauliflower', cat: 'veg', defaultOption: 'florets',
+    options: [
+      { id: 'florets', label: 'Florets', cook: 6 * 60 },
+      { id: 'whole', label: 'Whole', cook: 10 * 60 }
+    ],
     putOn: 'Put the cauliflower on', offLabel: 'Cauliflower off', donePhrase: 'the cauliflower' },
-  { id: 'peas', name: 'Peas', cat: 'veg', cook: 3 * 60,
+  { id: 'peas', name: 'Peas', cat: 'veg', defaultOption: 'frozen',
+    options: [
+      { id: 'frozen', label: 'Frozen', cook: 3 * 60 },
+      { id: 'fresh', label: 'Fresh', cook: 4 * 60 }
+    ],
     putOn: 'Put the peas on', offLabel: 'Peas off', donePhrase: 'the peas' },
-  { id: 'carrots', name: 'Carrots', cat: 'veg', cook: 7 * 60,
+  { id: 'carrots', name: 'Carrots', cat: 'veg', defaultOption: 'sliced',
+    options: [
+      { id: 'sliced', label: 'Sliced', cook: 6 * 60 },
+      { id: 'batons', label: 'Batons', cook: 7 * 60 },
+      { id: 'baby', label: 'Whole baby', cook: 9 * 60 }
+    ],
     putOn: 'Put the carrots on', offLabel: 'Carrots off', donePhrase: 'the carrots' },
-  { id: 'greenbeans', name: 'Green beans', cat: 'veg', cook: 6 * 60,
+  { id: 'greenbeans', name: 'Green beans', cat: 'veg', cook: 5 * 60,
     putOn: 'Put the green beans on', offLabel: 'Green beans off', donePhrase: 'the green beans' },
-  { id: 'broccoli', name: 'Broccoli', cat: 'veg', cook: 4 * 60,
+  { id: 'broccoli', name: 'Broccoli', cat: 'veg', defaultOption: 'florets',
+    options: [
+      { id: 'florets', label: 'Florets', cook: 4 * 60 },
+      { id: 'tenderstem', label: 'Tenderstem', cook: 3 * 60 }
+    ],
     putOn: 'Put the broccoli on', offLabel: 'Broccoli off', donePhrase: 'the broccoli' },
-  { id: 'sprouts', name: 'Brussels sprouts', cat: 'veg', cook: 8 * 60,
+  { id: 'sprouts', name: 'Brussels sprouts', cat: 'veg', defaultOption: 'whole',
+    options: [
+      { id: 'whole', label: 'Whole', cook: 8 * 60 },
+      { id: 'halved', label: 'Halved', cook: 5 * 60 }
+    ],
     putOn: 'Put the Brussels sprouts on', offLabel: 'Brussels sprouts off', donePhrase: 'the Brussels sprouts' },
-  { id: 'sweetcorn', name: 'Sweetcorn', cat: 'veg', cook: 4 * 60,
+  { id: 'sweetcorn', name: 'Sweetcorn', cat: 'veg', defaultOption: 'frozen',
+    options: [
+      { id: 'frozen', label: 'Frozen kernels', cook: 4 * 60 },
+      { id: 'cob', label: 'On the cob', cook: 5 * 60 }
+    ],
     putOn: 'Put the sweetcorn on', offLabel: 'Sweetcorn off', donePhrase: 'the sweetcorn' },
   { id: 'mangetout', name: 'Mange tout', cat: 'veg', cook: 3 * 60,
     putOn: 'Put the mange tout on', offLabel: 'Mange tout off', donePhrase: 'the mange tout' },
@@ -106,15 +154,27 @@ const FOODS = [
     putOn: 'Put the cabbage on', offLabel: 'Cabbage off', donePhrase: 'the cabbage' },
   { id: 'asparagus', name: 'Asparagus', cat: 'veg', cook: 4 * 60,
     putOn: 'Put the asparagus on', offLabel: 'Asparagus off', donePhrase: 'the asparagus' },
-  { id: 'spinach', name: 'Spinach', cat: 'veg', cook: 2 * 60,
+  { id: 'spinach', name: 'Spinach', cat: 'veg', defaultOption: 'boil',
+    options: [
+      { id: 'boil', label: 'Boil', cook: 2 * 60 },
+      { id: 'steam', label: 'Steam', cook: 5 * 60 }
+    ],
     putOn: 'Put the spinach on', offLabel: 'Spinach off', donePhrase: 'the spinach' },
   { id: 'leeks', name: 'Leeks', cat: 'veg', cook: 6 * 60,
     putOn: 'Put the leeks on', offLabel: 'Leeks off', donePhrase: 'the leeks' },
   { id: 'parsnips', name: 'Parsnips', cat: 'veg', cook: 10 * 60,
     putOn: 'Put the parsnips on', offLabel: 'Parsnips off', donePhrase: 'the parsnips' },
-  { id: 'chips_oven', name: 'Chips (oven)', cat: 'chips', cook: 18 * 60, mid: 'shake',
+  { id: 'chips_oven', name: 'Chips (oven)', cat: 'chips', mid: 'shake', defaultOption: 'thin',
+    options: [
+      { id: 'thin', label: 'Thin', cook: 18 * 60 },
+      { id: 'thick', label: 'Thick', cook: 25 * 60 }
+    ],
     putOn: 'Put the chips in', midLabel: 'Turn the chips', offLabel: 'Chips out', donePhrase: 'the chips' },
-  { id: 'chips_airfryer', name: 'Chips (air fryer)', cat: 'chips', cook: 12 * 60, mid: 'shake',
+  { id: 'chips_airfryer', name: 'Chips (air fryer)', cat: 'chips', mid: 'shake', defaultOption: 'thin',
+    options: [
+      { id: 'thin', label: 'Thin', cook: 12 * 60 },
+      { id: 'thick', label: 'Thick', cook: 15 * 60 }
+    ],
     putOn: 'Put the chips in', midLabel: 'Shake the chips', offLabel: 'Chips out', donePhrase: 'the chips' },
   { id: 'gravy', name: 'Gravy', cat: 'gravy', cook: 2 * 60,
     putOn: 'Make the gravy', offLabel: 'Gravy ready', donePhrase: 'the gravy' },
@@ -125,11 +185,23 @@ const FOODS = [
   { id: 'parsnips_roast', name: 'Roast parsnips', cat: 'more', cook: 40 * 60, mid: 'turn',
     putOn: 'Put the roast parsnips in', midLabel: 'Turn the roast parsnips', offLabel: 'Roast parsnips out',
     donePhrase: 'the roast parsnips' },
-  { id: 'yorkshire', name: 'Yorkshire puddings', cat: 'more', cook: 22 * 60,
+  { id: 'yorkshire', name: 'Yorkshire puddings', cat: 'more', defaultOption: 'large',
+    options: [
+      { id: 'large', label: 'Large', cook: 25 * 60 },
+      { id: 'mini', label: 'Mini', cook: 20 * 60 }
+    ],
     putOn: 'Put the Yorkshires in', offLabel: 'Yorkshires out', donePhrase: 'the Yorkshire puddings' },
-  { id: 'rice', name: 'Rice', cat: 'more', cook: 12 * 60,
+  { id: 'rice', name: 'Rice', cat: 'more', defaultOption: 'white',
+    options: [
+      { id: 'white', label: 'White', cook: 12 * 60 },
+      { id: 'brown', label: 'Brown', cook: 30 * 60 }
+    ],
     putOn: 'Put the rice on', offLabel: 'Rice off', donePhrase: 'the rice' },
-  { id: 'pasta', name: 'Pasta', cat: 'more', cook: 10 * 60,
+  { id: 'pasta', name: 'Pasta', cat: 'more', defaultOption: 'dried',
+    options: [
+      { id: 'dried', label: 'Dried', cook: 10 * 60 },
+      { id: 'fresh', label: 'Fresh', cook: 3 * 60 }
+    ],
     putOn: 'Put the pasta on', offLabel: 'Pasta off', donePhrase: 'the pasta' }
 ];
 
@@ -262,7 +334,17 @@ function makeItem(food, extra = {}) {
     it.cook = extra.cook; it.rest = 0; it.restOn = false; it.foodId = 'custom:' + extra.name.toLowerCase();
   } else {
     it.kind = 'simple';
-    it.cook = extra.cook || saved.cook || food.cook;
+    let opt = null;
+    if (food.options && food.options.length) {
+      const optId = extra.option || saved.option || food.defaultOption || food.options[0].id;
+      opt = food.options.find(o => o.id === optId) || food.options[0];
+      it.option = opt.id;
+      it.optionLabel = opt.label;
+    }
+    if (extra.cook) it.cook = extra.cook;
+    else if (opt && saved.option === opt.id && saved.cook) it.cook = saved.cook;
+    else if (opt) it.cook = opt.cook;
+    else it.cook = saved.cook || food.cook;
     it.rest = food.rest || 0;
     it.restOn = !!(food.restOn);
     if (saved.rest != null) it.rest = saved.rest;
@@ -275,7 +357,7 @@ function makeItem(food, extra = {}) {
 
 function persistItem(it) {
   if (it.kind === 'steak') saveTimes('steak', { doneness: it.doneness, side: it.side, rest: it.rest, restOn: it.restOn, cook: it.cook });
-  else if (it.foodId && !String(it.foodId).startsWith('custom:')) saveTimes(it.foodId, { cook: it.cook, rest: it.rest, restOn: it.restOn });
+  else if (it.foodId && !String(it.foodId).startsWith('custom:')) saveTimes(it.foodId, { cook: it.cook, rest: it.rest, restOn: it.restOn, option: it.option });
   else if (String(it.foodId).startsWith('custom:')) saveTimes(it.foodId, { cook: it.cook, name: it.name });
 }
 
@@ -326,19 +408,48 @@ function show(id) {
 }
 
 // ---- Build UI ----
+function onPlate(foodId) { return plate.some(p => p.foodId === foodId); }
+function catCount(catId) {
+  if (catId === 'other') return plate.filter(p => String(p.foodId).startsWith('custom:')).length;
+  return FOODS.filter(f => f.cat === catId && onPlate(f.id)).length;
+}
+function syncBuild() { renderPlate(); renderCats(); renderFoods(); }
 function renderCats() {
-  $('cats').innerHTML = CATS.map(c => `<button class="cat${c.id === catSel ? ' sel' : ''}" data-cat="${c.id}">${icon(c.id)}<span>${c.label}</span></button>`).join('');
+  $('cats').innerHTML = CATS.map(c => {
+    const n = catCount(c.id);
+    const badge = n ? `<span class="badge">${n}</span>` : '';
+    return `<button class="cat${c.id === catSel ? ' sel' : ''}" data-cat="${c.id}">${icon(c.id)}<span>${c.label}</span>${badge}</button>`;
+  }).join('');
 }
 function renderFoods() {
   $('steakOpts').classList.toggle('hidden', catSel !== 'meat');
   $('customBox').classList.toggle('hidden', catSel !== 'other');
   if (catSel === 'other') { $('foods').innerHTML = ''; return; }
-  if (catSel === 'gravy') {
-    // still list gravy as a single tile plus maybe nothing else
-  }
   const list = FOODS.filter(f => f.cat === catSel);
-  $('foods').innerHTML = list.map(f => `<button class="food" data-food="${f.id}">${icon(f.id)}<span>${f.name}</span></button>`).join('');
+  $('foods').innerHTML = list.map(f => `<button class="food${onPlate(f.id) ? ' sel' : ''}" data-food="${f.id}" aria-pressed="${onPlate(f.id)}">${icon(f.id)}<span>${f.name}</span></button>`).join('');
   if (catSel === 'meat') renderSteakOpts();
+  renderFoodOpts();
+}
+function renderFoodOpts() {
+  const box = $('foodOpts');
+  if (!box) return;
+  const items = plate.filter(it => {
+    const f = foodById(it.foodId);
+    return f && f.cat === catSel && f.options && f.options.length;
+  });
+  box.innerHTML = items.map(it => {
+    const f = foodById(it.foodId);
+    const pills = f.options.map(o => `<button data-uid="${it.uid}" data-opt="${o.id}" class="${it.option === o.id ? 'sel' : ''}">${o.label}</button>`).join('');
+    return `<section class="opt-card" data-uid="${it.uid}"><h3>${it.name}</h3><div class="pills">${pills}</div></section>`;
+  }).join('');
+}
+function setItemOption(uid, optId) {
+  const it = plate.find(p => p.uid === uid); if (!it) return;
+  const f = foodById(it.foodId); if (!f || !f.options) return;
+  const opt = f.options.find(o => o.id === optId); if (!opt) return;
+  it.option = opt.id; it.optionLabel = opt.label; it.cook = opt.cook;
+  if (it.splitSides) it.side = it.cook / 2;
+  persistItem(it); syncBuild();
 }
 function renderSteakOpts() {
   const food = foodById('steak');
@@ -360,7 +471,13 @@ function renderPlate() {
   $('plate').innerHTML = plate.map(it => {
     const mins = (it.cook / 60);
     const show = Number.isInteger(mins) ? String(mins) : (Math.round(mins * 100) / 100);
-    const extra = it.kind === 'steak' ? `<div class="meta">${fmtWords(it.side)} each side${it.restOn ? ' · rest ' + fmtWords(it.rest) : ''}</div>` : (it.mid ? `<div class="meta">${it.midLabel}</div>` : '');
+    const bits = [];
+    if (it.kind === 'steak') bits.push(fmtWords(it.side) + ' each side' + (it.restOn ? ' · rest ' + fmtWords(it.rest) : ''));
+    else {
+      if (it.optionLabel) bits.push(it.optionLabel);
+      if (it.mid) bits.push(it.midLabel);
+    }
+    const extra = bits.length ? `<div class="meta">${bits.join(' · ')}</div>` : '';
     return `<div class="plate-item" data-uid="${it.uid}">
       <div><div class="nm">${it.name}</div>${extra}</div>
       <label>min<input class="mins" type="number" inputmode="decimal" min="0.25" max="300" step="1" value="${show}"></label>
@@ -371,11 +488,24 @@ function renderPlate() {
 
 function addFood(food, extra) {
   if (food.id !== 'custom' && plate.some(p => p.foodId === food.id)) {
-    // already there — just reveal the plate item
+    syncBuild();
     return;
   }
   const it = makeItem(food, extra);
-  plate.push(it); persistItem(it); renderPlate();
+  plate.push(it); persistItem(it); syncBuild();
+}
+function removeFood(foodId) {
+  plate = plate.filter(p => p.foodId !== foodId);
+  syncBuild();
+}
+function toggleFood(food) {
+  if (food.kind === 'steak') {
+    if (onPlate('steak')) removeFood('steak');
+    else addSteak();
+    return;
+  }
+  if (onPlate(food.id)) removeFood(food.id);
+  else addFood(food);
 }
 
 function addSteak() {
@@ -822,27 +952,26 @@ $('cookMeal').onclick = () => { unlockAudio(); catSel = 'meat'; renderCats(); re
 $('openManual').onclick = () => { unlockAudio(); renderManual(); show('manual'); requestWake(); };
 $('buildBack').onclick = showCover;
 $('manBack').onclick = () => { man.forEach(t => { if (t.running && t.countingUp) return; }); showCover(); releaseWake(); };
-$('prevBack').onclick = () => { renderPlate(); show('build'); };
+$('prevBack').onclick = () => { syncBuild(); show('build'); };
 $('again').onclick = () => { renderPreview(); show('preview'); };
 $('home').onclick = showCover;
 
 $('cats').onclick = e => {
   const b = e.target.closest('[data-cat]'); if (!b) return;
   catSel = b.dataset.cat; renderCats(); renderFoods();
-  if (catSel === 'gravy') {
-    const f = foodById('gravy');
-    if (!plate.some(p => p.foodId === 'gravy')) addFood(f);
-  }
 };
 $('foods').onclick = e => {
   const b = e.target.closest('[data-food]'); if (!b) return;
   const f = foodById(b.dataset.food); if (!f) return;
-  if (f.kind === 'steak') { /* options already visible */ renderSteakOpts(); return; }
-  addFood(f);
+  toggleFood(f);
 };
 $('doneness').onclick = e => {
   const b = e.target.closest('[data-d]'); if (!b) return;
   steakDoneness = b.dataset.d; renderSteakOpts();
+};
+$('foodOpts').onclick = e => {
+  const b = e.target.closest('[data-opt]'); if (!b) return;
+  setItemOption(b.dataset.uid, b.dataset.opt);
 };
 $('addSteak').onclick = addSteak;
 $('addCustom').onclick = () => {
@@ -869,7 +998,7 @@ $('plate').onclick = e => {
   if (!e.target.classList.contains('rm')) return;
   const item = e.target.closest('.plate-item');
   plate = plate.filter(p => p.uid !== item.dataset.uid);
-  renderPlate();
+  syncBuild();
 };
 
 $('toPreview').onclick = () => { if (!plate.length) return; renderPreview(); show('preview'); };
@@ -909,7 +1038,7 @@ if ('serviceWorker' in navigator) {
 // Test hooks
 window.__ACA = {
   SPEED, FOODS,
-  getPlate: () => plate.map(p => ({ uid: p.uid, id: p.foodId, name: p.name, cook: p.cook, rest: p.restOn ? p.rest : 0, mid: p.mid, side: p.side })),
+  getPlate: () => plate.map(p => ({ uid: p.uid, id: p.foodId, name: p.name, cook: p.cook, rest: p.restOn ? p.rest : 0, mid: p.mid, side: p.side, option: p.option, optionLabel: p.optionLabel })),
   getPlan: () => initialPlan(plate),
   getMeal: () => ({
     running: meal.running, paused: meal.paused, serve: meal.serve, now: meal.anchor ? appNow() : 0,

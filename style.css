@@ -47,7 +47,10 @@ h3{margin:0 0 8px;font-size:18px}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cat,.food{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;min-height:64px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:11px;font-weight:700;text-align:center;line-height:1.15}
 .cat svg,.food svg{width:28px;height:28px;display:block}
-.cat.sel{background:#000;color:#fff;border-color:#000}
+.cat.sel,.food.sel{background:#000;color:#fff;border-color:#000}
+.cat{position:relative}
+.cat .badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#000;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.cat.sel .badge{background:#fff;color:#000}
 .foods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;min-height:0}
 .card-box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
@@ -116,3 +119,8 @@ input:focus{outline:none;border-color:#000}
 }
 
 #toPreview, #startMeal, #again{position:sticky;bottom:8px;z-index:5}
+
+.food-opts{display:flex;flex-direction:column;gap:8px}
+.food-opts:empty{display:none}
+.opt-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.opt-card h3{margin:0;font-size:15px}
